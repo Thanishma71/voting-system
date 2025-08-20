@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #36d1dc, #5b86e5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      .form-container {
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        width: 350px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        background: #002147;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #004080;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <label>Email or Phone:</label>
+        <input type="text" id="loginUser" required />
+
+        <label>Password:</label>
+        <input type="password" id="loginPassword" required />
+
+        <button type="submit">Login</button>
+      </form>
+    </div>
+
+    <script>
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const userInput = document.getElementById("loginUser").value;
+          const password = document.getElementById("loginPassword").value;
+
+          const storedEmail = localStorage.getItem("userEmail");
+          const storedPhone = localStorage.getItem("userPhone");
+          const storedPassword = localStorage.getItem("userPassword");
+
+          if (
+            (userInput === storedEmail || userInput === storedPhone) &&
+            password === storedPassword
+          ) {
+            alert("✅ Login Successful!");
+            window.location.href = "vote.html";
+          } else {
+            alert("❌ Invalid login details!");
+          }
+        });
+    </script>
+  </body>
+</html>

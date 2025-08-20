@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vote</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #36d1dc, #5b86e5);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      header {
+        background: #002147;
+        padding: 15px;
+      }
+      nav {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      .form-container {
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        width: 500px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        margin: 40px auto;
+      }
+      h2 {
+        text-align: center;
+        color: #002147;
+      }
+      label {
+        font-weight: bold;
+        margin-top: 10px;
+        display: block;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin: 6px 0 14px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        background: #002147;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #004080;
+      }
+      footer {
+        background: #002147;
+        color: #fff;
+        text-align: center;
+        padding: 12px;
+        margin-top: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+        <a href="vote.html">Vote</a>
+        <a href="results.html">Results</a>
+      </nav>
+    </header>
+
+    <div class="form-container">
+      <h2>🗳 Cast Your Vote</h2>
+      <form id="voteForm">
+        <!-- Personal Details -->
+        <label>Name:</label>
+        <input type="text" id="name" required />
+
+        <label>Initial:</label>
+        <input type="text" id="initial" required />
+
+        <label>Date of Birth:</label>
+        <input type="date" id="dob" required />
+
+        <label>Age:</label>
+        <input type="number" id="age" min="18" required />
+
+        <label>Aadhaar Number:</label>
+        <input
+          type="text"
+          id="aadhaar"
+          pattern="[0-9]{12}"
+          placeholder="12-digit Aadhaar"
+          required
+        />
+
+        <label>PAN Card Number:</label>
+        <input
+          type="text"
+          id="pan"
+          pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+          placeholder="ABCDE1234F"
+          required
+        />
+
+        <label>Voter ID Number:</label>
+        <input type="text" id="voterId" placeholder="ABC1234567" required />
+
+        <!-- Lok Sabha Voting -->
+        <label>Vote for Lok Sabha Candidate:</label>
+        <select id="lokSabha" required>
+          <option value="">--Choose Candidate--</option>
+          <option value="Candidate A">Candidate A</option>
+          <option value="Candidate B">Candidate B</option>
+          <option value="Candidate C">Candidate C</option>
+        </select>
+
+        <!-- Rajya Sabha Voting -->
+        <label>Vote for Rajya Sabha Candidate:</label>
+        <select id="rajyaSabha" required>
+          <option value="">--Choose Candidate--</option>
+          <option value="Candidate X">Candidate X</option>
+          <option value="Candidate Y">Candidate Y</option>
+          <option value="Candidate Z">Candidate Z</option>
+        </select>
+
+        <button type="submit">Submit Vote</button>
+      </form>
+    </div>
+
+    <footer>&copy; 2025 Online Voting System. All Rights Reserved.</footer>
+
+    <script>
+      document
+        .getElementById("voteForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const name = document.getElementById("name").value;
+          const initial = document.getElementById("initial").value;
+          const dob = document.getElementById("dob").value;
+          const age = document.getElementById("age").value;
+          const aadhaar = document.getElementById("aadhaar").value;
+          const pan = document.getElementById("pan").value;
+          const voterId = document.getElementById("voterId").value;
+          const lokSabha = document.getElementById("lokSabha").value;
+          const rajyaSabha = document.getElementById("rajyaSabha").value;
+
+          if (
+            name &&
+            initial &&
+            dob &&
+            age &&
+            aadhaar &&
+            pan &&
+            voterId &&
+            lokSabha &&
+            rajyaSabha
+          ) {
+            alert(
+              "✅ Thank you " +
+                name +
+                "! Your votes for Lok Sabha and Rajya Sabha have been recorded."
+            );
+            setTimeout(() => {
+              window.location.href = "results.html";
+            }, 2000);
+          }
+        });
+    </script>
+  </body>
+</html>
